@@ -1,0 +1,12 @@
+flowchart LR
+  A[Raw data<br/>IBM AML / AMLSim CSV] --> B[Preprocess + clean<br/>temporal 60/20/20 split]
+  B --> C[Feature engineering<br/>txn + account features<br/>train-only stats]
+  C --> D[EDA<br/>figures]
+  C --> E[Baselines<br/>Rule, LogReg, RF, XGBoost]
+  C --> F[Graph construction<br/>accounts=nodes, txns=edges]
+  F --> G[GraphSAGE<br/>edge classifier]
+  E --> H[Evaluation<br/>PR-AUC, F1, P@k]
+  G --> H
+  H --> I[Risk scoring 0-100<br/>hybrid rank average]
+  I --> J[(Parquet score store)]
+  J --> K[Streamlit dashboard<br/>ranked txns, entity, network view]
