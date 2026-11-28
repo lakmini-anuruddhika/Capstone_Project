@@ -1,0 +1,14 @@
+seed: 42
+raw_path: data/raw/HI-Small_Trans.csv     
+processed_dir: data/processed
+figures_dir: reports/figures
+max_rows: null           
+split: {train: 0.6, val: 0.2}  
+rf_train_sample: 1000000  
+gnn:
+  hidden: 64
+  epochs: 5
+  lr: 0.001
+  batch_size: 4096
+  num_neighbors: [10, 10]
+  max_train_edges: 1000000
